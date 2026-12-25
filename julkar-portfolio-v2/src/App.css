@@ -861,3 +861,93 @@ footer {
     animation: none !important;
   }
 }
+/* ========================================
+   TERMINAL PREVIEW TYPOGRAPHY
+======================================== */
+
+:root {
+  --display: "JetBrains Mono", monospace;
+  --mono: "JetBrains Mono", monospace;
+  --prose: "DM Sans", sans-serif;
+}
+
+/* Body and descriptive content */
+
+body,
+p,
+.bullet-list li,
+.case-content p,
+.case-content .bullet-list li {
+  font-family: var(--prose);
+}
+
+/* Headings */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--display);
+}
+
+/* Navigation */
+
+.links a,
+.contact-link,
+.brand-path {
+  font-family: var(--mono);
+}
+
+/* Homepage */
+
+.available,
+.intro .role,
+.btn,
+.launch-shell,
+.tech-strip a {
+  font-family: var(--mono);
+}
+
+/* Technical skills */
+
+#skills .skill .skill-heading,
+#skills .skill .skill-tag {
+  font-family: var(--mono);
+}
+
+/* Labels and dates */
+
+.about-fact-label,
+.dates,
+.leadership-dates,
+.certification-issuer {
+  font-family: var(--mono);
+}
+
+/* Projects and certifications */
+
+.project-filters button,
+.project-links,
+.certification-card a {
+  font-family: var(--mono);
+}
+
+/* Contact and footer */
+
+.closing .labeled-socials a,
+.footer-line {
+  font-family: var(--mono);
+}
+
+/* Terminal */
+
+.terminal,
+.console,
+.console input,
+code,
+pre,
+kbd {
+  font-family: var(--mono);
+}
