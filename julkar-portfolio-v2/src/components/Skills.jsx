@@ -72,8 +72,6 @@ const groups = [
       ["Users & groups management", FaUserShield, "#94A3B8"],
       ["File permissions", FaFileAlt, "#94A3B8"],
     ],
-    detail:
-      "I configure Ubuntu services, manage access and check file ownership when an application can’t write to a directory.",
   },
 
   {
@@ -91,8 +89,6 @@ const groups = [
       ["Server Configuration", FaCog, "#64748B"],
       ["Application Deployment", FaServer, "#2563EB"],
     ],
-    detail:
-      "I route requests through Nginx to web applications and APIs, including sites that need different versions of PHP on the same host.",
   },
 
   {
@@ -102,13 +98,11 @@ const groups = [
     tools: [
       ["Docker", SiDocker, "#2496ED"],
       ["Docker Compose", SiDocker, "#2496ED"],
-      ["Dockerfiles", FaFileCode, "#2496ED"],
+      ["Dockerfile", FaFileCode, "#2496ED"],
       ["Docker Networking", FaNetworkWired, "#2563EB"],
       ["Docker Volume", FaHdd, "#94A3B8"],
       ["Health checks", FaHeartbeat, "#22C55E"],
     ],
-    detail:
-      "In my lab, I put a web container behind an Nginx proxy, connected the two by service name and kept application data in a named volume.",
   },
 
   {
@@ -124,8 +118,6 @@ const groups = [
       ["SSH tunnels", FaKey, "#F59E0B"],
       ["Port forwarding", FaExchangeAlt, "#8B5CF6"],
     ],
-    detail:
-      "I use SSH tunnels for database connections and tools like ss, ping and curl to check listening ports and reachability.",
   },
 
   {
@@ -138,8 +130,6 @@ const groups = [
       ["cron", FaClock, "#94A3B8"],
       ["systemd timers", FaCog, "#00ADEF"],
     ],
-    detail:
-      "I schedule backups and server checks using Bash and systemd. Persistent timers let a missed backup run after the machine starts again.",
   },
 
   {
@@ -154,8 +144,6 @@ const groups = [
       ["mariadb-dump", SiMariadb, "#C49A6C"],
       ["Backup & restore", FaDatabase, "#16A34A"],
     ],
-    detail:
-      "I compress database dumps, check their integrity and verify restores by reconnecting an application to a separate database.",
   },
 
   {
@@ -169,8 +157,6 @@ const groups = [
       ["Resource monitoring", FaChartLine, "#16A34A"],
       ["Troubleshooting", FaCog, "#F59E0B"],
     ],
-    detail:
-      "I check system logs and resource usage to diagnose service failures. My health monitor sends a Telegram alert when a service changes state.",
   },
 
   {
@@ -184,8 +170,6 @@ const groups = [
       ["Swagger / OpenAPI", SiSwagger, "#85EA2D"],
       ["Jira", SiJira, "#0052CC"],
     ],
-    detail:
-      "I use Git branches to work on changes, resolve merge conflicts and compare revisions. I test API responses with Postman.",
   },
 
   {
@@ -204,14 +188,7 @@ const groups = [
       ["REST APIs", FaExchangeAlt, "#22C55E"],
       ["JWT", SiJsonwebtokens, "var(--text)"],
     ],
-    detail:
-      "Building web applications has helped me trace issues across the browser, API and database during deployments.",
   },
-];
-
-const columns = [
-  groups.slice(0, 5),
-  groups.slice(5),
 ];
 
 export function Skills() {
@@ -224,57 +201,50 @@ export function Skills() {
       <h2>Technical skills</h2>
 
       <div className="skill-groups">
-        {columns.map((column) => (
-          <div key={column[0].id}>
-            {column.map(
-              ({
-                id,
-                title,
-                icon: CategoryIcon,
-                tools,
-                detail,
-              }) => (
-                <div
-                  id={`skill-${id}`}
-                  key={id}
-                  className="skill"
-                >
-                  <h3 className="skill-heading">
-                    <CategoryIcon
-                      className="tint"
-                      aria-hidden="true"
-                    />
+        {groups.map(
+          ({
+            id,
+            title,
+            icon: CategoryIcon,
+            tools,
+          }) => (
+            <div
+              id={`skill-${id}`}
+              key={id}
+              className="skill"
+            >
+              <h3 className="skill-heading">
+                <CategoryIcon
+                  className="tint"
+                  aria-hidden="true"
+                />
 
-                    <span>{title}</span>
-                  </h3>
+                <span>{title}</span>
+              </h3>
 
-                  <div className="skill-info">
-                    <p>{detail}</p>
+              <div className="skill-info">
+                <ul className="tags">
+                  {tools.map(
+                    ([name, SkillIcon, color]) => (
+                      <li
+                        key={name}
+                        className="skill-tag"
+                      >
+                        <SkillIcon
+                          size={17}
+                          aria-hidden="true"
+                          style={{ color }}
+                        />
 
-                    <ul className="tags">
-                      {tools.map(
-                        ([name, SkillIcon, color]) => (
-                          <li
-                            key={name}
-                            className="skill-tag"
-                          >
-                            <SkillIcon
-                              size={17}
-                              aria-hidden="true"
-                              style={{ color }}
-                            />
-
-                            <span>{name}</span>
-                          </li>
-                        )
-                      )}
-                    </ul>
-                  </div>
-                </div>
-              )
-            )}
-          </div>
-        ))}
+                        <span>{name}</span>
+                      </li>
+                    )
+                  )}
+                </ul>
+              </div>
+            </div>
+          )
+        )}
       </div>
     </section>
   );
